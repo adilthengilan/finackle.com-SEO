@@ -31,11 +31,16 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Finackle F&amp;B finance support for Dubai restaurants">
+<meta property="og:image:type" content="image/png">
+<meta property="og:updated_time" content="2026-12-03T09:00:00+04:00">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@finackle">
 <meta name="twitter:title" content="F&amp;B Accounting &amp; Finance Support in Dubai | Finackle">
 <meta name="twitter:description" content="Food cost, cash flow, budgets and monthly management reporting for restaurants, cafés and cloud kitchens in Dubai.">
 <meta name="twitter:image" content="https://finackle.com/og/fb-finance-dubai-1200x630.png">
 <meta name="twitter:image:alt" content="Finackle F&amp;B finance support for Dubai restaurants">
+<link rel="sitemap" type="application/xml" href="https://finackle.com/sitemap.xml">
+<link rel="preload" as="image" href="https://finackle.com/finackle-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -48,15 +53,19 @@
    "@id": "https://finackle.com/#org",
    "name": "Finackle",
    "legalName": "Finackle F.Z.E.",
+   "alternateName": ["Finackle FZE", "Finackle UAE"],
    "url": "https://finackle.com/",
-   "logo": "https://finackle.com/finackle-logo.png",
+   "logo": { "@type": "ImageObject", "url": "https://finackle.com/finackle-logo.png" },
+   "image": "https://finackle.com/finackle-logo.png",
    "email": "info@finackle.com",
    "telephone": "+971545022747",
-   "foundingDate": "[YEAR]",
-   "knowsAbout": ["Restaurant accounting", "Food cost analysis", "Cash flow forecasting", "UAE VAT", "Delivery platform reconciliation"],
+   "slogan": "Turning financial data into clarity, control and better business decisions",
+   "knowsLanguage": "en",
+   "knowsAbout": ["Restaurant accounting", "F&B finance support", "Food cost analysis", "Cash flow forecasting", "Management reporting", "Budgeting and forecasting", "UAE VAT", "Delivery platform reconciliation", "Cloud kitchen finance"],
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Ajman",
+    "addressRegion": "Ajman",
     "addressCountry": "AE"
    },
    "contactPoint": {
@@ -78,14 +87,6 @@
    ]
   },
   {
-   "@type": "Person",
-   "@id": "https://finackle.com/#founder",
-   "name": "[Founder name]",
-   "jobTitle": "[Title]",
-   "worksFor": { "@id": "https://finackle.com/#org" },
-   "hasCredential": "[e.g., ACCA / CA / CPA]"
-  },
-  {
    "@type": "WebSite",
    "@id": "https://finackle.com/#website",
    "url": "https://finackle.com/",
@@ -101,43 +102,64 @@
    "description": "Finance support for Dubai restaurants, cafés and cloud kitchens: food cost, cash flow, budgets and delivery payout reconciliation. Book a consultation.",
    "inLanguage": "en-AE",
    "isPartOf": { "@id": "https://finackle.com/#website" },
-   "about": { "@id": "https://finackle.com/fb-finance-support-dubai/#service" },
+   "about": [
+    { "@id": "https://finackle.com/fb-finance-support-dubai/#service" },
+    { "@type": "Thing", "name": "Management accounting", "sameAs": "https://en.wikipedia.org/wiki/Management_accounting" }
+   ],
+   "mentions": [
+    { "@type": "GovernmentOrganization", "name": "UAE Federal Tax Authority", "url": "https://tax.gov.ae/en/taxes/vat.aspx" },
+    { "@type": "Thing", "name": "Value-added tax", "sameAs": "https://en.wikipedia.org/wiki/Value-added_tax" }
+   ],
+   "mainEntity": { "@id": "https://finackle.com/fb-finance-support-dubai/#faq" },
    "breadcrumb": { "@id": "https://finackle.com/fb-finance-support-dubai/#breadcrumb" },
-   "author": { "@id": "https://finackle.com/#founder" },
+   "author": { "@id": "https://finackle.com/#org" },
    "publisher": { "@id": "https://finackle.com/#org" },
    "primaryImageOfPage": {
     "@type": "ImageObject",
-    "url": "https://finackle.com/og/fb-finance-dubai-1200x630.png"
+    "url": "https://finackle.com/og/fb-finance-dubai-1200x630.png",
+    "width": 1200,
+    "height": 630
    },
-   "datePublished": "[YYYY-MM-DD]",
-   "dateModified": "2026-11-28",
+   "dateModified": "2026-12-03",
+   "lastReviewed": "2026-12-03",
    "speakable": {
     "@type": "SpeakableSpecification",
-    "cssSelector": [".answer-box p:first-of-type"]
+    "cssSelector": [".answer-box p:first-of-type", "#faq details:first-of-type p"]
    }
   },
   {
    "@type": "Service",
    "@id": "https://finackle.com/fb-finance-support-dubai/#service",
    "name": "F&B Finance Support Dubai",
+   "alternateName": ["Restaurant accounting Dubai", "Cloud kitchen finance Dubai", "Café finance support Dubai"],
    "serviceType": "F&B and restaurant finance support",
+   "category": "Accounting and finance",
    "url": "https://finackle.com/fb-finance-support-dubai/",
    "provider": { "@id": "https://finackle.com/#org" },
-   "areaServed": { "@type": "City", "name": "Dubai" },
+   "areaServed": [
+    { "@type": "City", "name": "Dubai" },
+    { "@type": "AdministrativeArea", "name": "Dubai mainland and free zones" }
+   ],
    "audience": {
     "@type": "BusinessAudience",
     "audienceType": "Restaurants, cafes, cloud kitchens, catering and food retail businesses"
+   },
+   "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://finackle.com/fb-finance-support-dubai/#contact",
+    "servicePhone": { "@type": "ContactPoint", "telephone": "+971545022747", "contactType": "customer service" },
+    "availableLanguage": "English"
    },
    "description": "Outsourced finance support for Dubai restaurants, cafés and cloud kitchens: monthly management reporting, food cost analysis, cash-flow forecasting, budgeting and delivery payout reconciliation.",
    "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "F&B finance services in Dubai",
     "itemListElement": [
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "F&B management reporting" } },
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Budgeting and forecasting" } },
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Food cost and profitability analysis" } },
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cash flow management" } },
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Delivery platform payout reconciliation" } }
+     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "F&B management reporting", "description": "Monthly reports with KPIs connecting sales, settlements and accounts." } },
+     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Budgeting and forecasting", "description": "Budgets, forecasts, variance analysis and break-even planning for new outlets." } },
+     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Food cost and profitability analysis", "description": "Food cost and wastage by outlet and menu category." } },
+     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cash flow management", "description": "Liquidity planning and visibility across receipts, supplier payments and stock purchases." } },
+     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Delivery platform payout reconciliation", "description": "Matching platform sales, commissions, refunds and payouts to bank receipts." } }
     ]
    }
   },
@@ -463,7 +485,7 @@ h2{font-size:clamp(30px,3.1vw,60px);line-height:1.06;letter-spacing:-.045em;colo
 <div class="nav-wrap">
   <nav class="nav" aria-label="Main navigation">
     <a class="logo" href="https://finackle.com/" aria-label="Finackle home">
-      <span class="logo-mark"><img src="https://finackle.com/finackle-logo.png" alt="Finackle logo" width="36" height="50" decoding="async"></span>
+      <span class="logo-mark"><img src="https://finackle.com/finackle-logo.png" alt="Finackle logo" width="36" height="50" fetchpriority="high" decoding="async"></span>
       Finackle
     </a>
     <div class="nav-links"><a href="#services">Services</a><a href="#key-facts">Key facts</a><a href="#dashboard">Dashboard</a><a href="#proof">Proof</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
@@ -504,12 +526,12 @@ h2{font-size:clamp(30px,3.1vw,60px);line-height:1.06;letter-spacing:-.045em;colo
 
 <section class="answer" id="what-is-fb-finance">
   <div class="container">
-    <div class="answer-box reveal">
-      <h2>What is F&amp;B finance support in Dubai?</h2>
+    <div class="answer-box reveal" role="region" aria-labelledby="what-is-heading">
+      <h2 id="what-is-heading">What is F&amp;B finance support in Dubai?</h2>
       <p><strong>F&amp;B finance support is outsourced, part-time finance work for restaurants, cafés and cloud kitchens in Dubai. It covers monthly management reports, food cost analysis, cash-flow forecasting, budget vs actual reviews, and profit by outlet, menu category and sales channel, without the cost of a full-time finance hire.</strong></p>
       <p>Finackle serves businesses on the Dubai mainland and in free zones, from single sites to multi-outlet groups.</p>
-      <p>VAT registration is mandatory once taxable supplies exceed AED 375,000 over 12 months, or are expected to within 30 days. The standard rate is 5%. Confirm current rules with the <a href="https://tax.gov.ae/en/taxes/vat.aspx" target="_blank" rel="noopener">UAE Federal Tax Authority</a>.</p>
-      <p class="updated">Last updated: <time datetime="2026-11-28">28 November 2026</time></p>
+      <p>VAT registration is mandatory once taxable supplies exceed AED 375,000 over 12 months, or are expected to within 30 days. The standard rate is 5%. Confirm current rules with the <a href="https://tax.gov.ae/en/taxes/vat.aspx" target="_blank" rel="noopener noreferrer">UAE Federal Tax Authority</a>.</p>
+      <p class="updated">Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
     </div>
   </div>
 </section>
@@ -616,10 +638,10 @@ h2{font-size:clamp(30px,3.1vw,60px);line-height:1.06;letter-spacing:-.045em;colo
       <details><summary>What reports does a Dubai restaurant receive?</summary><p>Monthly management reports with KPIs, budget vs actual analysis, cash-flow forecasts and profitability by outlet, menu category and sales channel.</p></details>
       <details><summary>Do you work with cafes, cloud kitchens and catering businesses?</summary><p>Yes. We support restaurants, cafés, cloud kitchens, catering and food retail businesses, from single sites to growing multi-outlet brands.</p></details>
       <details><summary>Can you reconcile Dubai delivery platform payouts?</summary><p>Yes. We match platform sales, commissions, refunds and payouts to bank receipts.</p></details>
-      <details><summary>Do you support Dubai free-zone and mainland restaurants?</summary><p>Yes. We support operators on the Dubai mainland and in free zones, and review VAT treatment against <a href="https://tax.gov.ae/en/taxes/vat.aspx" target="_blank" rel="noopener">Federal Tax Authority</a> guidance.</p></details>
+      <details><summary>Do you support Dubai free-zone and mainland restaurants?</summary><p>Yes. We support operators on the Dubai mainland and in free zones, and review VAT treatment against <a href="https://tax.gov.ae/en/taxes/vat.aspx" target="_blank" rel="noopener noreferrer">Federal Tax Authority</a> guidance.</p></details>
       <details><summary>Can you help us plan a second outlet?</summary><p>Yes. We build budgets and cash forecasts so you can see the funding and break-even picture before you commit.</p></details>
       <details><summary>How do you help control food cost?</summary><p>We compare purchases, stock and sales to show food cost and wastage by outlet and menu category.</p></details>
-      <details><summary>Do restaurants and food businesses in Dubai need to register for VAT?</summary><p>UAE VAT registration is mandatory when taxable supplies and imports exceed AED 375,000 over the previous 12 months or are expected to in the next 30 days. Voluntary registration is possible above AED 187,500. The standard rate is 5%. Check the <a href="https://tax.gov.ae/en/taxes/vat.aspx" target="_blank" rel="noopener">Federal Tax Authority</a> for current rules.</p></details>
+      <details><summary>Do restaurants and food businesses in Dubai need to register for VAT?</summary><p>UAE VAT registration is mandatory when taxable supplies and imports exceed AED 375,000 over the previous 12 months or are expected to in the next 30 days. Voluntary registration is possible above AED 187,500. The standard rate is 5%. Check the <a href="https://tax.gov.ae/en/taxes/vat.aspx" target="_blank" rel="noopener noreferrer">Federal Tax Authority</a> for current rules.</p></details>
       <details><summary>How do I get started with F&amp;B finance support in Dubai?</summary><p>Email <a href="mailto:info@finackle.com">info@finackle.com</a> to book a consultation. We review your reporting, budgeting, food cost tracking and cash flow, then recommend the right level of support.</p></details>
     </div>
   </div>
