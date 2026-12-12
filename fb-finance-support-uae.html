@@ -410,6 +410,15 @@ body{background:var(--bg);color:var(--text)}
 .hc-chart path[stroke="#3a5278"]{stroke:#9AABBA}
 @media(max-width:1100px){.mobile-menu.open{background:#F4F7F8}}
 
+/* Demo hero card: trend chart and footer bar */
+.hc-chart svg .grid-line{stroke:#D4E0E6;stroke-width:1;stroke-dasharray:4 6}
+.hc-chart svg .compare-line{fill:none;stroke:#9AABBA;stroke-width:2;stroke-dasharray:6 6}
+.hc-chart svg .trend-line{fill:none;stroke:#0B8793;stroke-width:4;stroke-linecap:round}
+.hc-chart svg .trend-dot{fill:#0B8793}
+.hc-months{border-top:0;margin-top:0;padding:14px 2px 0}
+.hc-foot{background:#17365D;border-color:#17365D;color:#fff;margin-top:20px;padding:20px 22px;border-radius:16px}
+.hc-foot span{color:#fff}
+
 </style>
 </head>
 <body>
@@ -435,10 +444,10 @@ body{background:var(--bg);color:var(--text)}
       <div class="pills"><span class="pill">Daily Sales Reconciliation</span><span class="pill">Outlet Performance</span><span class="pill">Delivery Platform Profitability</span><span class="pill">Cash Flow Visibility</span></div>
     </div>
     <aside class="hero-card" aria-label="Illustrative dashboard">
-      <div class="hc-top"><div><div class="hc-kicker">A clearer view</div><div class="hc-title">Your restaurant, in numbers.</div></div><span class="badge">Demo view</span></div>
-      <div class="hc-metrics"><div class="hc-metric"><small>Gross margin</small><strong>32.8%</strong><span>Illustrative</span></div><div class="hc-metric"><small>Cash position</small><strong>AED 128K</strong><span>Illustrative</span></div></div>
-      <div class="hc-chart"><svg viewBox="0 0 540 160" role="img" aria-label="Illustrative trend from June to November"><line x1="0" y1="30" x2="540" y2="30" stroke="#24406a" stroke-width="1" stroke-dasharray="3 6"/><line x1="0" y1="95" x2="540" y2="95" stroke="#24406a" stroke-width="1" stroke-dasharray="3 6"/><path d="M10,128 L540,66" fill="none" stroke="#3a5278" stroke-width="2" stroke-dasharray="6 8"/><path d="M10,130 C60,120 100,112 150,114 C200,116 230,92 280,88 C330,84 360,96 400,70 C440,50 480,50 515,42 C525,38 530,32 534,26" fill="none" stroke="#00D4C8" stroke-width="4" stroke-linecap="round"/><circle cx="534" cy="26" r="7" fill="#00D4C8"/></svg><div class="hc-months"><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div></div>
-      <a class="hc-foot" href="#dashboard"><span style="color:inherit">Sales, food cost and profit, together.</span><span aria-hidden="true">→</span></a>
+      <div class="hc-top"><div><div class="hc-kicker">A clearer view</div><div class="hc-title">Your finance, in context.</div></div><span class="badge">Demo view</span></div>
+      <div class="hc-metrics"><div class="hc-metric"><small>Cash position</small><strong>AED 238K</strong><span>Illustrative</span></div><div class="hc-metric"><small>Cash runway</small><strong>4.2 months</strong><span>Illustrative</span></div></div>
+      <div class="hc-chart"><svg viewBox="0 0 460 110" role="img" aria-label="Illustrative cash trend from June to November"><line class="grid-line" x1="0" y1="20" x2="460" y2="20"/><line class="grid-line" x1="0" y1="62" x2="460" y2="62"/><path class="compare-line" d="M0,98 L450,30"/><path class="trend-line" d="M0,100 C40,94 80,88 120,90 C170,92 200,72 250,64 C300,56 330,60 360,52 C390,44 410,38 445,20"/><circle class="trend-dot" cx="447" cy="19" r="6"/></svg><div class="hc-months"><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div></div>
+      <a class="hc-foot" href="https://finackle.com/#challenge"><span>Profit, cash and next decisions, together.</span><span aria-hidden="true">→</span></a>
     </aside>
   </div>
 </header>
@@ -463,7 +472,7 @@ body{background:var(--bg);color:var(--text)}
 
 <footer class="site-footer"><div class="container"><div class="footer-grid">
 <div class="footer-brand"><a class="sf-logo" href="https://finackle.com/" aria-label="Finackle home"><span class="sf-logo-mark"><img src="https://finackle.com/finackle-logo.png" alt="Finackle logo" width="36" height="50" loading="lazy" decoding="async"></span>Finackle</a><p>Turning financial data into clarity, control and better business decisions for growing UAE businesses.</p>
-<div class="social-icons"><a href="https://www.linkedin.com/company/finackle" aria-label="LinkedIn" rel="me noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18.34V10.1H5.67v8.24h2.67zM7 8.97a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1zm11.34 9.37v-4.52c0-2.22-1.19-3.25-2.77-3.25-1.28 0-1.85.7-2.17 1.2V10.1h-2.67c.04.75 0 8.24 0 8.24h2.67v-4.6c0-.25.02-.49.09-.67.2-.49.64-1 1.39-1 .98 0 1.37.75 1.37 1.85v4.42h2.09z"/></svg></a><a href="https://www.facebook.com/people/Finackle-FZE/61594502795979/" aria-label="Facebook" rel="me noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-1.56 19.88v-7H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.88h-2.34v6.99A10 10 0 0 0 12 2z"/></svg></a><a href="https://www.instagram.com/finackle_fze/" aria-label="Instagram" rel="me noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div></div>
+<div class="social-icons"><a href="https://www.linkedin.com/company/finackle" aria-label="LinkedIn" rel="me noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18.34V10.1H5.67v8.24h2.67zM7 8.97a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1zm11.34 9.37v-4.52c0-2.22-1.19-3.25-2.77-3.25-1.28 0-1.85.7-2.17 1.2V10.1h-2.67c.04.75 0 8.24 0 8.24h2.67v-4.6c0-.25.02-.49.09-.67.2-.49.64-1 1.39-1 .98 0 1.37.75 1.37 1.85v4.42h2.09z"/></svg></a><a href="https://www.facebook.com/people/Finackle-FZE/61594502795979/" aria-label="Facebook" rel="me noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-1.56 19.88v-7H7.9V12h2.54V9.8c0-2.51 1.49-3.890 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.88h-2.34v6.99A10 10 0 0 0 12 2z"/></svg></a><a href="https://www.instagram.com/finackle_fze/" aria-label="Instagram" rel="me noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div></div>
 <div class="fcol"><h4>Explore</h4><a href="fb-finance-support-dubai.html">Fb finance support dubai</a><a href="Fb finance support ras al khaimah.html">Fb finance support ras al khaimah</a><a href="Fb finance support umm al quwain.html">Fb finance support umm al quwain</a><a href="fb Finance Support Abu Dhabi.html">fb Finance Support Abu Dhabi</a><a href="fb-finance-support-uae.html">fb finance support uae</a></div>
 <div class="fcol"><h4>Social</h4><a href="https://www.linkedin.com/company/finackle" rel="me noopener">LinkedIn</a><a href="https://www.facebook.com/people/Finackle-FZE/61594502795979/" rel="me noopener">Facebook</a><a href="https://www.instagram.com/finackle_fze/" rel="me noopener">Instagram</a></div>
 <div class="fcol"><h4>Contact</h4><a href="mailto:info@finackle.com">info@finackle.com</a><a href="https://wa.me/971545022747" rel="noopener">+971 54 502 2747</a><a href="#contact">Ajman Free Zone, UAE</a></div>
