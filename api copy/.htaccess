@@ -1,0 +1,17 @@
+# Protect config and hidden files from direct browser download
+<FilesMatch "^(config\.php|\.env|.*\.log)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Ensure PHP scripts are executed by the PHP handler
+<FilesMatch "\.php$">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+</FilesMatch>
