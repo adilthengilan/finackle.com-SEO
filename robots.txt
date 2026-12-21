@@ -1,3 +1,10 @@
+User-Agent: Googlebot
+User-Agent: Bingbot
+User-Agent: OAI-SearchBot
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
 User-Agent: *
 Allow: /
 Disallow: /api/

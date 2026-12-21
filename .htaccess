@@ -2,10 +2,17 @@
     RewriteEngine On
     RewriteBase /
 
-    # 1. DO NOT REWRITE API REQUESTS - Allow PHP to execute directly
+    # 1. Permanent 301 redirects for legacy service and blog URLs
+    RewriteRule ^vat-compliance-filing-uae/?$ /services/vat-compliance [R=301,L]
+    RewriteRule ^corporate-tax-advisory-uae/?$ /services/corporate-tax [R=301,L]
+    RewriteRule ^cfo-services-uae/?$ /services/cfo-advisory [R=301,L]
+    RewriteRule ^blog/?$ /insights [R=301,L]
+    RewriteRule ^blog/([^/]+)/?$ /insights/$1 [R=301,L]
+
+    # 2. DO NOT REWRITE API REQUESTS - Allow PHP to execute directly
     RewriteRule ^api/ - [L]
 
-    # 2. DO NOT REWRITE EXISTING FILES OR DIRECTORIES
+    # 3. DO NOT REWRITE EXISTING FILES OR DIRECTORIES
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [L]

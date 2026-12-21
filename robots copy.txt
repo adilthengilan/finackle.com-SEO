@@ -1,6 +1,0 @@
-User-Agent: *
-Allow: /
-Disallow: /api/
-
-Host: https://finackle.com
-Sitemap: https://finackle.com/sitemap.xml
