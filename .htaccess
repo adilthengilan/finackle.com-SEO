@@ -9,9 +9,6 @@
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [L]
-
-    # 3. SPA FALLBACK FOR REACT (if non-existent route is requested)
-    RewriteRule ^ index.html [L]
 </IfModule>
 
 # Security: Deny direct access to hidden files (.env, .git, etc.)
