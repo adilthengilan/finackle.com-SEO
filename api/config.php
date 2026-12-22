@@ -5,7 +5,7 @@
  * All configuration parameters are strictly loaded from environment variables:
  * - RESEND_API_KEY: Resend API Key (starts with "re_")
  * - FROM_EMAIL: Verified sender address (e.g. 'Finackle <website@finackle.com>')
- * - ADMIN_EMAIL: Recipient address (default: 'info@finackle.com')
+ * - ADMIN_EMAIL: Recipient address (default: 'contactus@finackle.com')
  *
  * Security: This file has an access guard so it cannot be browsed directly.
  */
@@ -61,7 +61,7 @@ load_finackle_env_file(dirname(dirname(__DIR__)) . '/.env');
 // Exclusively load from environment variables (no hardcoded fallbacks)
 $resendApiKey = getenv('RESEND_API_KEY') ?: ($_ENV['RESEND_API_KEY'] ?? ($_SERVER['RESEND_API_KEY'] ?? ''));
 $fromEmail    = getenv('FROM_EMAIL')     ?: ($_ENV['FROM_EMAIL']     ?? ($_SERVER['FROM_EMAIL']     ?? 'Finackle <website@finackle.com>'));
-$adminEmail   = getenv('ADMIN_EMAIL')    ?: ($_ENV['ADMIN_EMAIL']    ?? ($_SERVER['ADMIN_EMAIL']    ?? 'info@finackle.com'));
+$adminEmail   = getenv('ADMIN_EMAIL')    ?: ($_ENV['ADMIN_EMAIL']    ?? ($_SERVER['ADMIN_EMAIL']    ?? 'contactus@finackle.com'));
 
 return [
     /**

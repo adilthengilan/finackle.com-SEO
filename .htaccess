@@ -1,3 +1,7 @@
+# Prevent Apache/LiteSpeed mod_dir from redirecting /page -> /page/ (no index.html inside -> 403 Forbidden)
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
@@ -6,15 +10,31 @@
     RewriteRule ^vat-compliance-filing-uae/?$ /services/vat-compliance [R=301,L]
     RewriteRule ^corporate-tax-advisory-uae/?$ /services/corporate-tax [R=301,L]
     RewriteRule ^cfo-services-uae/?$ /services/cfo-advisory [R=301,L]
+    RewriteRule ^blog/understanding-uae-vat-obligations/?$ /insights/uae-vat-guide [R=301,L]
+    # TO CONFIRM: /blog/free-zone-vs-mainland-accounting-tax-uae — supply legacy content for a new /insights/ article or confirm redirect target (e.g. /insights/uae-corporate-tax-guide)
     RewriteRule ^blog/?$ /insights [R=301,L]
     RewriteRule ^blog/([^/]+)/?$ /insights/$1 [R=301,L]
 
     # 2. DO NOT REWRITE API REQUESTS - Allow PHP to execute directly
     RewriteRule ^api/ - [L]
 
-    # 3. DO NOT REWRITE EXISTING FILES OR DIRECTORIES
-    RewriteCond %{REQUEST_FILENAME} -f [OR]
-    RewriteCond %{REQUEST_FILENAME} -d
+    # 3. Serve root homepage
+    RewriteRule ^$ index.html [L]
+
+    # 4. Serve Next.js exported .html files BEFORE checking directories (-d).
+    #    Next.js static export creates both /page.html and a /page/ directory (for RSC .txt payloads).
+    #    Without this rule, Apache treats /page as an indexless directory and returns 403 Forbidden.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^(.+)$ $1.html [L]
+
+    # 5. Handle trailing-slash requests matching a sibling .html file (e.g. /about/ -> about.html)
+    RewriteCond %{REQUEST_URI} ^/(.+)/$
+    RewriteCond %{DOCUMENT_ROOT}/%1.html -f
+    RewriteRule ^(.+)/$ $1.html [L]
+
+    # 6. Serve existing files directly (JS, CSS, images, RSC .txt files, sitemap.xml, robots.txt, etc.)
+    RewriteCond %{REQUEST_FILENAME} -f
     RewriteRule ^ - [L]
 </IfModule>
 

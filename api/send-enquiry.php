@@ -5,7 +5,7 @@
  *
  * Designed specifically for Hostinger Shared Hosting (PHP 7.4 - 8.3+)
  * Communicates directly with the Resend API to deliver website enquiries
- * to info@finackle.com and sends a confirmation auto-reply to the customer.
+ * to contactus@finackle.com and sends a confirmation auto-reply to the customer.
  *
  * SECURITY & ENV POLICY:
  * All sensitive configuration (RESEND_API_KEY, FROM_EMAIL, ADMIN_EMAIL)
@@ -18,7 +18,7 @@
 // You can set your Resend API Key directly here between the quotes,
 // OR in config.php, OR via an environment variable.
 $defaultResendApiKey = 're_YOUR_RESEND_API_KEY_HERE'; // <-- Replace
-$adminEmail          = 'info@finackle.com';
+$adminEmail          = 'contactus@finackle.com';
 $fromEmail           = 'Finackle <website@finackle.com>';
 $autoReplySubject    = 'Thank You for Contacting Finackle';
 
@@ -68,7 +68,7 @@ load_finackle_env_file(dirname(dirname(__DIR__)) . '/.env');
 // Retrieve credentials strictly from environment variables
 $resendApiKey     = getenv('RESEND_API_KEY') ?: ($_ENV['RESEND_API_KEY'] ?? ($_SERVER['RESEND_API_KEY'] ?? ''));
 $fromEmail        = getenv('FROM_EMAIL')     ?: ($_ENV['FROM_EMAIL']     ?? ($_SERVER['FROM_EMAIL']     ?? 'Finackle <website@finackle.com>'));
-$adminEmail       = getenv('ADMIN_EMAIL')    ?: ($_ENV['ADMIN_EMAIL']    ?? ($_SERVER['ADMIN_EMAIL']    ?? 'info@finackle.com'));
+$adminEmail       = getenv('ADMIN_EMAIL')    ?: ($_ENV['ADMIN_EMAIL']    ?? ($_SERVER['ADMIN_EMAIL']    ?? 'contactus@finackle.com'));
 $autoReplySubject = 'Thank You for Contacting Finackle';
 
 // Optionally merge with config.php if present
